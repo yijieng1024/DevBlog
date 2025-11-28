@@ -1,59 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DevBlog - Laravel Web Application
+A comprehensive blog application built with Laravel 11, featuring a modern UI, robust authentication, role-based access control (Admin/User), and rich content management.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Features
+**Authentication & Security**
+- User Registration & Login: Secure authentication system.
+- Email Verification: Users must verify their email before logging in.
+- Password Reset: Forgot/Reset password functionality via email.
+- Change Password: Logged-in users can securely update their password.
+-  Role-Based Access Control (RBAC): Distinction between Regular Users and Admins.
 
-## About Laravel
+**User Features**
+- Profile Management: Update name and upload avatar/profile picture.
+- Create & Manage Posts: Full CRUD (Create, Read, Update, Delete) for blog posts.
+- Rich Text Editor: CKEditor 5 integration for writing beautiful articles.
+- Image Uploads: Upload images for posts and avatars using Spatie Media Library.
+- Privacy Settings: Choose to make posts Public (visible to everyone) or Private (only visible to you).
+- Dashboard: A personalized feed of your own posts.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Public Features**
+- Home Page Feed: A clean, social-media style feed showing all public posts from all users.
+- Post View: Dedicated page for reading full articles.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Admin Features**
+- Admin Dashboard: Overview of total users, posts, and recent activity.
+- User Management: View all users, delete users, and promote/demote users to Admin.
+- Post Management: View all posts, toggle visibility (Public/Private), and delete inappropriate content.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Tech StackFramework: 
+- Laravel 11
+- Database: MySQL
+- Styling: Tailwind CSS (via CDN)
+- Icons: FontAwesome 6 (via CDN)
+- Rich Text Editor: CKEditor 5
+- Packages:
+- spatie/laravel-medialibrary (Image handling)
+- spatie/laravel-sluggable (SEO-friendly URLs)
 
-## Learning Laravel
+## ⚙️ Installation Guide
+Follow these steps to set up the project locally.
+1. Clone & Install Dependencies
+```md
+# Clone the repository (if applicable) or go to your project folder
+cd DevBlog
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# Install PHP dependencies
+composer install
+``
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Environment Setup# Copy the .env file
+``md
+cp .env.example .env
+``
 
-## Laravel Sponsors
+## Generate App Key
+``md
+php artisan key:generate
+``
+3. Database Configuration
+1. Create a MySQL database named devblog (or whatever you prefer).
+2. Open .env and update your database credentials:
+``md
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=devblog
+DB_USERNAME=root
+DB_PASSWORD=
+``
+4. Media Library Setup
+Ensure the storage link is created so images are accessible publicly.
+``md
+php artisan storage:link
+``
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+5. Run Migrations
+This will create all necessary tables (Users, Posts, Media, etc.).
+``md
+php artisan migrate
+``
 
-### Premium Partners
+6. Start the Serverphp artisan serve
+Visit http://127.0.0.1:8000 in your browser.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 👑 How to Create an Admin User
+By default, all new registrations are "Regular Users". To make yourself an Admin:
+**Option 1: Via Database (Easiest)**
+1. Register a new account on the website.
+2. Open your database (phpMyAdmin or TablePlus).
+3. Go to the users table.
+4. Find your user and set the is_admin column to 1.
 
-## Contributing
+**Option 2: Via Tinker (Command Line)**
+``md
+php artisan tinker
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Inside Tinker shell:
+$user = App\Models\User::where('email', 'your@email.com')->first();
+$user->is_admin = true;
+$user->save();
+exit;
+``
