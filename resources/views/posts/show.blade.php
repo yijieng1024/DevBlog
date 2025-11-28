@@ -54,11 +54,6 @@
                                 <i class="fa-solid fa-earth-americas"></i> Public
                             </span>
                         @endif
-
-                        <!--
-                        <span class="bg-blue-50 text-[#4167B1] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide border border-blue-100">
-                            Article
-                        </span>-->
                     </div>
 
                     <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">{{ $post->title }}</h1>
@@ -83,15 +78,6 @@
                             [&>p]:mb-4 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mb-2 [&>h3]:text-xl [&>h3]:font-bold [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&>strong]:text-gray-900">
                     {!! $post->body !!}
                 </div>
-                <!--
-                <div class="mt-12 pt-8 border-t border-gray-100">
-                    <h3 class="font-bold text-gray-900 mb-4">Share this post</h3>
-                    <div class="flex gap-2">
-                        <button class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition"><i class="fa-brands fa-facebook-f"></i></button>
-                        <button class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center hover:bg-sky-600 transition"><i class="fa-brands fa-twitter"></i></button>
-                        <button class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-gray-900 transition"><i class="fa-solid fa-link"></i></button>
-                    </div>
-                </div>-->
             </div>
         </div>
     </div>
