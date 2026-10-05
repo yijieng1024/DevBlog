@@ -84,7 +84,7 @@
 
             <div class="mb-8">
                 <label class="block text-gray-700 font-medium mb-2 ml-1">Change Image (Optional)</label>
-                <input type="file" name="image" class="w-full px-4 py-2 border border-gray-200 rounded-lg bg-white/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#4167B1] file:text-white hover:file:bg-[#345391] transition cursor-pointer">
+                <input type="file" name="image" accept="image/png,image/jpeg,image/gif" class="w-full px-4 py-2 border border-gray-200 rounded-lg bg-white/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#4167B1] file:text-white hover:file:bg-[#345391] transition cursor-pointer">
             </div>
 
             <button type="submit" class="w-full bg-[#4167B1] text-white font-semibold py-3 rounded-lg hover:bg-[#345391] shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all text-lg flex items-center justify-center gap-2">

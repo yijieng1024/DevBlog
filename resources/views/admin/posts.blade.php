@@ -61,7 +61,7 @@
                     <tr class="hover:bg-gray-50 transition duration-150">
                         <td class="p-5 align-top">
                             <p class="font-bold text-gray-800 mb-1 line-clamp-1" title="{{ $post->title }}">{{ $post->title }}</p>
-                            <p class="text-xs text-gray-400 line-clamp-2">{{ Str::limit($post->body, 80) }}</p>
+                            <p class="text-xs text-gray-400 line-clamp-2">{{ Str::limit(html_entity_decode(strip_tags($post->body)), 80) }}</p>
                         </td>
                         
                         <td class="p-5 align-top">

@@ -131,7 +131,7 @@
 
                 <h2 class="text-xl font-bold text-gray-900 mb-2">{{ $post->title }}</h2>
                 
-                <p class="text-gray-700 leading-relaxed mb-4">{{ Str::limit($post->body, 150) }}</p>
+                <p class="text-gray-700 leading-relaxed mb-4">{{ Str::limit(html_entity_decode(strip_tags($post->body)), 150) }}</p>
 
                 @if($post->getFirstMediaUrl('images'))
                     <div class="mb-4 rounded-xl overflow-hidden border border-gray-100">

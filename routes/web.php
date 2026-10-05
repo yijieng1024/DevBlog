@@ -17,6 +17,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 // Public Routes (No Login Required)
+Route::redirect('/', '/home');
 Route::get('/home', [PostController::class, 'publicIndex'])->name('home');
 Route::get('/blog/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
@@ -59,8 +60,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
     Route::get('/posts', [AdminController::class, 'posts'])->name('admin.posts');
     Route::delete('/posts/{post}', [AdminController::class, 'deletePost'])->name('admin.posts.delete');
-    Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::patch('/users/{user}/toggle', [AdminController::class, 'toggleAdmin'])->name('admin.users.toggle');
     Route::patch('/posts/{post}/toggle', [AdminController::class, 'togglePostVisibility'])->name('admin.posts.toggle');
-});
 });
